@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Yanis Belbachir</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 16px;
+  }
+
+  /* ── Boutons ── */
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  .btn-print { background: #1a1a2e; color: #fff; }
+  .btn-dl    { background: #e63946; color: #fff; }
+
+  /* ── Page A4 ── */
+  #cv {
+    width: 794px;
+    min-height: 1123px;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,.14);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: #1a1a2e;
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .sidebar-name {
+    text-align: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .sidebar-name h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: .5px;
+  }
+  .sidebar-name .tagline {
+    margin-top: 6px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #e63946;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .sidebar-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #e63946;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  /* Coordonnées */
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 11.5px;
+    color: #c8cfe0;
+    line-height: 1.4;
+  }
+  .contact-list li svg { flex-shrink: 0; margin-top: 1px; }
+
+  /* Formation */
+  .edu-item { margin-bottom: 14px; }
+  .edu-item:last-child { margin-bottom: 0; }
+  .edu-year { font-size: 10px; color: #e63946; font-weight: 600; }
+  .edu-degree { font-size: 11px; color: #fff; font-weight: 600; margin-top: 2px; line-height: 1.3; }
+  .edu-school { font-size: 10.5px; color: #9aa3b8; margin-top: 2px; }
+
+  /* Compétences soft */
+  .skills-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .skills-list li {
+    font-size: 11px;
+    color: #c8cfe0;
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .skills-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #e63946;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* En-tête main */
+  .main-header { border-bottom: 2px solid #1a1a2e; padding-bottom: 14px; }
+  .main-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    color: #1a1a2e;
+    line-height: 1.1;
+  }
+  .main-header .subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    color: #e63946;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 5px;
+  }
+
+  /* Section titre */
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a1a2e;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: #e8eaf0;
+  }
+
+  /* Profil */
+  .profil-text {
+    font-size: 12px;
+    color: #444;
+    line-height: 1.7;
+  }
+
+  /* Expérience */
+  .exp-item { margin-bottom: 16px; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .exp-title { font-size: 12.5px; font-weight: 700; color: #1a1a2e; }
+  .exp-date  { font-size: 10.5px; color: #e63946; font-weight: 600; white-space: nowrap; }
+  .exp-company { font-size: 11px; color: #888; margin-top: 1px; }
+  .exp-list { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .exp-list li {
+    font-size: 11px;
+    color: #555;
+    padding-left: 13px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .exp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #1a1a2e;
+  }
+
+  /* Outils */
+  .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tools-col-title { font-size: 11px; font-weight: 700; color: #1a1a2e; margin-bottom: 7px; }
+  .tools-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    background: #f0f2f5;
+    border: 1px solid #e0e3ea;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 10px;
+    color: #333;
+    font-weight: 500;
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .actions { display: none; }
+    #cv { box-shadow: none; width: 100%; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="actions">
+  <button class="btn btn-print" onclick="window.print()">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Imprimer le CV
+  </button>
+  <button class="btn btn-dl" onclick="downloadPDF()">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Télécharger en PDF
+  </button>
+</div>
+
+<div id="cv">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+
+    <div class="sidebar-name">
+      <h1>YANIS<br>BELBACHIR</h1>
+      <p class="tagline">Ouvert aux opportunités</p>
+    </div>
+
+    <!-- Coordonnées -->
+    <div>
+      <p class="sidebar-section-title">Coordonnées</p>
+      <ul class="contact-list">
+        <li>
+          <svg width="13" height="13" fill="none" stroke="#e63946" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.06 3c-.02-1.08.78-2 1.86-2.18H4a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L5.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          07 66 23 17 04
+        </li>
+        <li>
+          <svg width="13" height="13" fill="none" stroke="#e63946" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          yanis.belbachir16@gmail.com
+        </li>
+        <li>
+          <svg width="13" height="13" fill="none" stroke="#e63946" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Île-de-France
+        </li>
+      </ul>
+    </div>
+
+    <!-- Formation -->
+    <div>
+      <p class="sidebar-section-title">Formation</p>
+      <div class="edu-item">
+        <p class="edu-year">2025 – 2026</p>
+        <p class="edu-degree">Master 2 E-COSIM<br>E-formation, Communication &amp; Médias</p>
+        <p class="edu-school">Sorbonne Nouvelle, Paris</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-year">2024 – 2025</p>
+        <p class="edu-degree">Master 1 Information-Communication</p>
+        <p class="edu-school">Sorbonne Nouvelle, Paris</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-year">2020 – 2023</p>
+        <p class="edu-degree">Licence Info &amp; Com — Parcours numérique</p>
+        <p class="edu-school">Université Paris 8</p>
+      </div>
+    </div>
+
+    <!-- Compétences -->
+    <div>
+      <p class="sidebar-section-title">Compétences</p>
+      <ul class="skills-list">
+        <li>Scénarisation e-learning</li>
+        <li>Storyboard &amp; animation interactive</li>
+        <li>Cohérence pédagogique &amp; graphique</li>
+        <li>Gestion de projet formation</li>
+        <li>Contenus innovants et créatifs</li>
+        <li>Évaluation des dispositifs</li>
+        <li>Autonomie et rigueur</li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="main">
+
+    <div class="main-header">
+      <h2>YANIS<br>BELBACHIR</h2>
+      <p class="subtitle">À la recherche d'une opportunité</p>
+    </div>
+
+    <!-- Profil -->
+    <div>
+      <p class="section-title">Profil</p>
+      <p class="profil-text">
+        Diplômé en Ingénierie Pédagogique et E-formation, je mets mes compétences en conception numérique, communication visuelle et gestion de projets au service d'équipes variées. Curieux, rigoureux et adaptable, je suis capable de prendre en main aussi bien des missions de conception pédagogique que de coordination, de communication ou de production de contenus créatifs.
+      </p>
+    </div>
+
+    <!-- Expérience -->
+    <div>
+      <p class="section-title">Expérience professionnelle</p>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <p class="exp-title">Concepteur numérique et pédagogique <span style="font-weight:400;font-size:11px;">(stage)</span></p>
+            <p class="exp-company">Jp Partn'air</p>
+          </div>
+          <span class="exp-date">02/2026 – 07/2026</span>
+        </div>
+        <ul class="exp-list">
+          <li>Conception de scénarios pédagogiques, storyboards et animations interactives (Storyline 360, Vyond)</li>
+          <li>Coordination pédagogique et graphique des modules e-learning</li>
+          <li>Travail en autonomie dans le respect des délais et objectifs</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <p class="exp-title">Référent certification — Temps partiel</p>
+            <p class="exp-company">Ressources Formation</p>
+          </div>
+          <span class="exp-date">06/2023 – 06/2025</span>
+        </div>
+        <ul class="exp-list">
+          <li>Gestion de la plateforme LMS et planification des sessions de certification</li>
+          <li>Création de storyboards et de contenus de communication interne</li>
+          <li>Coordination avec les équipes pour la cohérence des dispositifs de formation</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <p class="exp-title">Responsable contenus &amp; communication</p>
+            <p class="exp-company">Union des Étudiants Algériens de France</p>
+          </div>
+          <span class="exp-date">11/2022 – 05/2023</span>
+        </div>
+        <ul class="exp-list">
+          <li>Production de visuels pédagogiques et communication sur les réseaux sociaux (Canva, Adobe)</li>
+          <li>Coordination d'événements étudiants : scénarisation, communication, suivi post-événement</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <p class="exp-title">Stagiaire en communication</p>
+            <p class="exp-company">Ressources Formation</p>
+          </div>
+          <span class="exp-date">05/2023 – 07/2023</span>
+        </div>
+        <ul class="exp-list">
+          <li>Création de visuels pédagogiques pour les réseaux sociaux et plateformes e-learning</li>
+          <li>Animation des plateformes numériques et veille sur les tendances e-learning</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Outils -->
+    <div>
+      <p class="section-title">Outils &amp; logiciels</p>
+      <div class="tools-grid">
+        <div>
+          <p class="tools-col-title">Conception pédagogique</p>
+          <div class="tools-tags">
+            <span class="tag">Storyline 360</span>
+            <span class="tag">Rise 360</span>
+            <span class="tag">Genially</span>
+            <span class="tag">Storyboard</span>
+          </div>
+        </div>
+        <div>
+          <p class="tools-col-title">Graphisme &amp; animation</p>
+          <div class="tools-tags">
+            <span class="tag">Vyond</span>
+            <span class="tag">CapCut</span>
+            <span class="tag">Illustrator</span>
+            <span class="tag">Photoshop</span>
+            <span class="tag">Canva</span>
+            <span class="tag">Figma</span>
+          </div>
+        </div>
+        <div>
+          <p class="tools-col-title">Autres</p>
+          <div class="tools-tags">
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">Trello</span>
+            <span class="tag">Notion</span>
+            <span class="tag">IA générative</span>
+            <span class="tag">Microsoft Office</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function downloadPDF() {
+  const btn = document.querySelectorAll('.btn');
+  btn.forEach(b => b.style.display = 'none');
+
+  const element = document.getElementById('cv');
+  const opt = {
+    margin:       0,
+    filename:     'CV_Yanis_Belbachir.pdf',
+    image:        { type: 'jpeg', quality: 0.98 },
+    html2canvas:  { scale: 2, useCORS: true, logging: false },
+    jsPDF:        { unit: 'px', format: [794, 1123], orientation: 'portrait' }
+  };
+
+  html2pdf().set(opt).from(element).save().then(() => {
+    btn.forEach(b => b.style.display = '');
+  });
+}
+</script>
+</body>
+</html>
